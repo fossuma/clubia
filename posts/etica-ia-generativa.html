@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClubIA — Ética en IA generativa</title>
+  <link rel="alternate" type="application/rss+xml" title="Club de la IA — Hilo de noticias" href="/clubia/feed.xml" />
+  <meta
+    name="description"
+    content="Sesion en preparacion sobre etica en el uso de la IA generativa."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    (function () {
+      const storageKey = "clubia-theme";
+      const root = document.documentElement;
+      let theme = "dark";
+      let urlTheme = null;
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        urlTheme = params.get("theme");
+      } catch (err) {
+        urlTheme = null;
+      }
+
+      if (urlTheme === "light" || urlTheme === "dark") {
+        theme = urlTheme;
+        try {
+          localStorage.setItem(storageKey, theme);
+        } catch (err) {
+          // Ignore storage errors.
+        }
+      } else {
+        try {
+          const stored = localStorage.getItem(storageKey);
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          }
+        } catch (err) {
+          // Ignore storage errors.
+        }
+      }
+
+      root.classList.toggle("theme-dark", theme === "dark");
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-2: #f4f8f7;
+      --surface: #ffffff;
+      --surface-soft: #f5faf6;
+      --ink: #132126;
+      --ink-soft: #44606a;
+      --line: #d4e3dc;
+      --accent: #008b8f;
+      --accent-2: #ff7a32;
+      --accent-3: #ff9b5d;
+      --shadow: 0 20px 55px rgba(12, 33, 40, 0.14);
+      --post-hover: #f3f4f4;
+      --code-bg: #111b23;
+      --code-ink: #f0f4f8;
+      --toggle-bg: rgba(255, 255, 255, 0.8);
+      --toggle-border: #d4e3dc;
+      --toggle-ink: #44606a;
+      --particles-color: #0e2c31;
+      --particles-line: #0e2c31;
+      --particles-opacity: 0.18;
+      --particles-line-opacity: 0.12;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --max-width: 1200px;
+    }
+
+    :root.theme-dark {
+      --bg: #0b1113;
+      --bg-2: #0f1619;
+      --surface: #0f181b;
+      --surface-soft: #142126;
+      --ink: #e5f1f3;
+      --ink-soft: #9bb0b7;
+      --line: #1c2a30;
+      --accent: #6ad2d7;
+      --accent-2: #ffb27d;
+      --accent-3: #ffc39a;
+      --shadow: 0 22px 55px rgba(4, 9, 12, 0.5);
+      --post-hover: rgba(255, 255, 255, 0.04);
+      --code-bg: #0b1216;
+      --code-ink: #e6f0f2;
+      --toggle-bg: rgba(12, 18, 22, 0.7);
+      --toggle-border: #1c2a30;
+      --toggle-ink: #c7d7dc;
+      --particles-color: #8bd6d8;
+      --particles-line: #8bd6d8;
+      --particles-opacity: 0.28;
+      --particles-line-opacity: 0.28;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--bg), var(--bg-2));
+      line-height: 1.55;
+    }
+
+    #particles-js {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 4;
+      border: 1px solid var(--toggle-border);
+      background: var(--toggle-bg);
+      color: var(--toggle-ink);
+      border-radius: 999px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(8px);
+      transition: transform 160ms ease, box-shadow 160ms ease, color 160ms ease;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #0d5d61;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      width: min(var(--max-width), 92vw);
+      margin: 2rem auto 2.5rem;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 1.8rem;
+    }
+
+    .topbar {
+      background: transparent;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0 0 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.2rem;
+      animation: rise 700ms ease-out both;
+    }
+
+    .brand {
+      display: flex;
+      gap: 1.1rem;
+      align-items: center;
+    }
+
+    .brand img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      padding: 0.4rem;
+      border: 1px solid var(--line);
+    }
+
+    .brand-text h1 {
+      font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      letter-spacing: -0.02em;
+      margin-top: 0.25rem;
+    }
+
+    .brand-text p {
+      color: var(--ink-soft);
+      max-width: 55ch;
+      margin-top: 0.35rem;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-left: auto;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.6rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-discord {
+      color: #ffffff;
+      background: linear-gradient(125deg, #6e2cff, #a442ff 52%, #7a35ff);
+      border: 1px solid rgba(136, 72, 255, 0.62);
+      box-shadow: 0 12px 30px rgba(118, 52, 255, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      animation: discordGlow 2.8s ease-in-out infinite;
+    }
+
+    .btn-discord .btn-icon {
+      width: 1.28rem;
+      height: 1.28rem;
+      object-fit: contain;
+    }
+
+    .btn-discord:hover {
+      box-shadow: 0 15px 34px rgba(118, 52, 255, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .btn-secondary {
+      background: rgba(0, 139, 143, 0.12);
+      border-color: rgba(0, 139, 143, 0.28);
+      color: #0d5d61;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .layout {
+      display: block;
+    }
+
+    .feed {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.4rem 1.4rem 1.6rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+    }
+
+    .post {
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      box-shadow: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      padding: 0.9rem 0.2rem;
+      transition: background 140ms ease;
+      animation: rise 650ms ease-out both;
+    }
+
+    .post:first-of-type {
+      border-top: 1px solid var(--line);
+    }
+
+    .post-main {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      color: var(--ink-soft);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .post-flair {
+      background: rgba(0, 139, 143, 0.12);
+      color: #0d646a;
+      border-radius: 999px;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .post-title {
+      font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      letter-spacing: -0.01em;
+    }
+
+    .post-body {
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .post-list {
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.4rem;
+      color: var(--ink);
+    }
+
+    .post-media {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+
+    .post-media figcaption {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      background: var(--surface-soft);
+      border-top: 1px solid var(--line);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      margin-top: 0.2rem;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes discordGlow {
+      0%,
+      100% {
+        filter: saturate(1) brightness(1);
+      }
+      50% {
+        filter: saturate(1.12) brightness(1.05);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #particles-js {
+        display: none;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .top-actions {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .feed {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true" aria-label="Cambiar a tema claro" title="Cambiar a tema claro">☾</button>
+  <div id="particles-js" aria-hidden="true"></div>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../images/logo/ClubIA_logo.png" alt="Logo del Club de la IA" />
+        <div class="brand-text">
+          <h1>Club de la IA</h1>
+          <p>
+            Documentos de sesiones, propuestas y recursos para debatir el impacto real de la
+            inteligencia artificial en el entorno académico.
+          </p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-discord" href="https://discord.gg/4fNzunjj" target="_blank" rel="noopener noreferrer">
+          <span>¡Únete ya!</span>
+          <img class="btn-icon" src="../images/logo%20discord%20blanco.png" alt="" aria-hidden="true" />
+        </a>
+        <a class="btn btn-outline" href="../index.html">Inicio</a>
+        <a class="btn btn-outline" href="../noticias.html">Noticias</a>
+        <a class="btn btn-secondary" href="/clubia/feed.xml">RSS</a>
+        <a class="btn btn-outline" href="https://github.com/umafoss/clubia" target="_blank" rel="noopener noreferrer">Repositorio</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main class="feed" aria-label="Sesion Etica en el uso de la IA generativa">
+        <article class="post">
+          <div class="post-main">
+            <div class="post-meta">
+              <span class="post-flair">Agenda</span>
+              <span>07 may 2026</span>
+            </div>
+            <h2 class="post-title">Ética en el uso de la IA generativa</h2>
+            <div class="post-body">
+              <p>Sesión en preparación. Abrimos hilo para propuestas de casos y lecturas previas.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <footer>
+      Club de la IA - Documentación viva de sesiones, debates y proyectos.
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+    (function setupTheme() {
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const storageKey = "clubia-theme";
+
+      function getVar(name, fallback) {
+        const value = getComputedStyle(root).getPropertyValue(name).trim();
+        return value || fallback;
+      }
+
+      function destroyParticles() {
+        if (!window.pJSDom || !window.pJSDom.length) return;
+        window.pJSDom.forEach((instance) => {
+          if (instance && instance.pJS && instance.pJS.fn && instance.pJS.fn.vendors) {
+            instance.pJS.fn.vendors.destroypJS();
+          }
+        });
+        window.pJSDom = [];
+        const holder = document.getElementById("particles-js");
+        if (holder) holder.innerHTML = "";
+      }
+
+      function initParticles() {
+        destroyParticles();
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return;
+        }
+        if (typeof window.particlesJS !== "function") {
+          return;
+        }
+        const particleColor = getVar("--particles-color", "#0e2c31");
+        const lineColor = getVar("--particles-line", particleColor);
+        const particleOpacity = parseFloat(getVar("--particles-opacity", "0.22"));
+        const lineOpacity = parseFloat(getVar("--particles-line-opacity", "0.2"));
+
+        window.particlesJS("particles-js", {
+          particles: {
+            number: { value: 130, density: { enable: true, value_area: 800 } },
+            color: { value: particleColor },
+            shape: { type: "circle" },
+            opacity: { value: particleOpacity, random: true },
+            size: { value: 1.8, random: true },
+            line_linked: {
+              enable: true,
+              distance: 140,
+              color: lineColor,
+              opacity: lineOpacity,
+              width: 1
+            },
+            move: {
+              enable: true,
+              speed: 0.6,
+              direction: "none",
+              random: false,
+              straight: false,
+              out_mode: "out"
+            }
+          },
+          interactivity: {
+            detect_on: "canvas",
+            events: {
+              onhover: { enable: true, mode: "grab" },
+              onclick: { enable: false },
+              resize: true
+            },
+            modes: {
+              grab: { distance: 170, line_linked: { opacity: 0.25 } }
+            }
+          },
+          retina_detect: true
+        });
+      }
+
+      function syncThemeInUrl(theme) {
+        try {
+          const url = new URL(window.location.href);
+          if (url.searchParams.get("theme") === theme) return;
+          url.searchParams.set("theme", theme);
+          history.replaceState(null, "", url.toString());
+        } catch (err) {
+          // Ignore URL errors.
+        }
+      }
+
+      function addThemeToLink(link, theme) {
+        const rawHref = link.getAttribute("href");
+        if (!rawHref) return;
+        if (rawHref.startsWith("#")) return;
+        if (rawHref.startsWith("mailto:") || rawHref.startsWith("tel:") || rawHref.startsWith("javascript:")) return;
+        if (link.target === "_blank") return;
+
+        let url;
+        try {
+          url = new URL(rawHref, window.location.href);
+        } catch (err) {
+          return;
+        }
+
+        if (!url.pathname.endsWith(".html")) return;
+        if (url.origin !== window.location.origin && url.protocol !== "file:") return;
+
+        url.searchParams.set("theme", theme);
+        link.setAttribute("href", url.toString());
+      }
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        root.classList.toggle("theme-dark", isDark);
+        if (toggle) {
+          const label = isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
+          toggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+          toggle.setAttribute("aria-label", label);
+          toggle.setAttribute("title", label);
+        }
+        try {
+          localStorage.setItem(storageKey, theme);
+        } catch (err) {
+          // Ignore storage errors.
+        }
+        syncThemeInUrl(theme);
+        initParticles();
+      }
+
+      let startTheme = "dark";
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlTheme = params.get("theme");
+        if (urlTheme === "light" || urlTheme === "dark") {
+          startTheme = urlTheme;
+        } else {
+          const stored = localStorage.getItem(storageKey);
+          if (stored === "light" || stored === "dark") {
+            startTheme = stored;
+          }
+        }
+      } catch (err) {
+        // Ignore storage errors.
+      }
+      applyTheme(startTheme);
+
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest("a");
+        if (!link) return;
+        const theme = root.classList.contains("theme-dark") ? "dark" : "light";
+        addThemeToLink(link, theme);
+      });
+
+      if (toggle) {
+        toggle.addEventListener("click", () => {
+          const nextTheme = root.classList.contains("theme-dark") ? "light" : "dark";
+          applyTheme(nextTheme);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

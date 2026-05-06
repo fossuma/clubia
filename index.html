@@ -17,6 +17,42 @@
     rel="stylesheet"
   />
 
+  <script>
+    (function () {
+      const storageKey = "clubia-theme";
+      const root = document.documentElement;
+      let theme = "dark";
+      let urlTheme = null;
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        urlTheme = params.get("theme");
+      } catch (err) {
+        urlTheme = null;
+      }
+
+      if (urlTheme === "light" || urlTheme === "dark") {
+        theme = urlTheme;
+        try {
+          localStorage.setItem(storageKey, theme);
+        } catch (err) {
+          // Ignore storage errors.
+        }
+      } else {
+        try {
+          const stored = localStorage.getItem(storageKey);
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          }
+        } catch (err) {
+          // Ignore storage errors.
+        }
+      }
+
+      root.classList.toggle("theme-dark", theme === "dark");
+    })();
+  </script>
+
   <style>
     :root {
       --bg: #ffffff;
@@ -45,7 +81,7 @@
       --max-width: 1200px;
     }
 
-    body.theme-dark {
+    :root.theme-dark {
       --bg: #0b1113;
       --bg-2: #0f1619;
       --surface: #0f181b;
@@ -581,7 +617,7 @@
   </style>
 </head>
 
-<body class="theme-dark">
+<body>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true" aria-label="Cambiar a tema claro" title="Cambiar a tema claro">☾</button>
   <div id="particles-js" aria-hidden="true"></div>
   <div class="page">
@@ -627,16 +663,10 @@
               <span class="post-flair">Sesión</span>
               <span>30 abr 2026</span>
             </div>
-            <h2 class="post-title">Cartel principal: Ciberseguridad post-IA</h2>
+            <h2 class="post-title"><a href="posts/cartel-ciberseguridad-post-ia.html">Cartel principal: Ciberseguridad post-IA</a></h2>
             <div class="post-body">
               <p>Cartel destacado de la sesión sobre ciberseguridad post-IA.</p>
-              <figure class="post-media">
-                <img
-                  src="sesiones/20260430_ciberseguridad_postia/poster_ciberseguridad_postia.png"
-                  alt="Cartel de la sesión Ciberseguridad post-IA"
-                />
-                <figcaption>Sesión pública con enfoque en riesgos emergentes y mitigaciones.</figcaption>
-              </figure>
+              <p><a href="posts/cartel-ciberseguridad-post-ia.html">Ver información completa</a></p>
             </div>
           </div>
         </article>
@@ -647,17 +677,10 @@
               <span class="post-flair">Sesión</span>
               <span>14 abr 2026</span>
             </div>
-            <h2 class="post-title">Kickoff: líneas de trabajo aprobadas</h2>
+            <h2 class="post-title"><a href="posts/kickoff-lineas-trabajo.html">Kickoff: líneas de trabajo aprobadas</a></h2>
             <div class="post-body">
-              <p>Primera actividad del club. Estas son las líneas de trabajo acordadas.</p>
-              <ul class="post-list">
-                <li><strong>Dependencia cognitiva de la IA</strong> (sesión pública). Propuesta de Lucía; buscar ponente de Psicología.</li>
-                <li><strong>Oportunidades y amenazas para el sector informático</strong> (sesión pública). Propuesta de Cristian.</li>
-                <li><strong>Ciberseguridad post-IA</strong> (sesión pública). Propuesta de Víctor con intervención de Ale.</li>
-                <li><strong>Qué nos enseña la IA y límites creativos</strong> (sesión pública). Propuesta de Celia y Víctor.</li>
-                <li><strong>Ética en el uso de la IA generativa</strong> (sesión pública). Propuesta de Hugo; buscar ponente.</li>
-                <li><strong>Manual de uso de la IA y curso cero</strong> (proyecto educativo). Guía para la escuela.</li>
-              </ul>
+              <p>Resumen de las líneas de trabajo aprobadas en la primera sesión del club.</p>
+              <p><a href="posts/kickoff-lineas-trabajo.html">Ver información completa</a></p>
             </div>
           </div>
         </article>
@@ -668,29 +691,10 @@
               <span class="post-flair">Debate</span>
               <span>23 abr 2026</span>
             </div>
-            <h2 class="post-title">Dependencia cognitiva: conclusiones y recursos</h2>
+            <h2 class="post-title"><a href="posts/dependencia-cognitiva.html">Dependencia cognitiva: conclusiones y recursos</a></h2>
             <div class="post-body">
-              <p>
-                Se presentó un vídeo y varios estudios sobre cómo dependemos más de la IA. El debate apuntó a
-                riesgos de pérdida de capacidades mentales y uso de IA en tareas triviales.
-              </p>
-              <ul class="post-list">
-                <li>Incluir estudio de deuda cognitiva en el <strong>Observatorio de riesgos</strong>.</li>
-                <li>Entrevistas a <strong>desarrolladores senior</strong> en empresas malagueñas sobre uso real.</li>
-                <li><strong>La IA puede ser igualitaria</strong> si su uso es inclusivo y responsable.</li>
-                <li>
-                  Vídeo de la sesión:
-                  <a href="https://github.com/fossuma/clubia/tree/main/sesiones/20260423_dependencia_ia/video_sesion_2" target="_blank" rel="noopener noreferrer">repositorio</a>.
-                </li>
-                <li>
-                  Vídeo original:
-                  <a href="https://www.youtube.com/watch?v=4xq6bVbS-Pw" target="_blank" rel="noopener noreferrer">YouTube</a>.
-                </li>
-                <li>
-                  Encuesta sobre dependencia cognitiva:
-                  <a href="https://journals.co.za/doi/full/10.38140/ijspsy.v5i3.2106/" target="_blank" rel="noopener noreferrer">IJS Psych</a>.
-                </li>
-              </ul>
+              <p>Resumen del debate y enlaces recomendados sobre dependencia cognitiva y uso de IA.</p>
+              <p><a href="posts/dependencia-cognitiva.html">Ver información completa</a></p>
             </div>
           </div>
         </article>
@@ -701,9 +705,10 @@
               <span class="post-flair">Agenda</span>
               <span>30 abr 2026</span>
             </div>
-            <h2 class="post-title">Ciberseguridad post-IA: resumen en preparación</h2>
+            <h2 class="post-title"><a href="posts/ciberseguridad-post-ia.html">Ciberseguridad post-IA: resumen en preparación</a></h2>
             <div class="post-body">
               <p>Estamos recopilando materiales y un resumen de la sesión. Actualizamos en breve.</p>
+              <p><a href="posts/ciberseguridad-post-ia.html">Ver información completa</a></p>
             </div>
           </div>
         </article>
@@ -714,9 +719,10 @@
               <span class="post-flair">Agenda</span>
               <span>07 may 2026</span>
             </div>
-            <h2 class="post-title">Ética en el uso de la IA generativa</h2>
+            <h2 class="post-title"><a href="posts/etica-ia-generativa.html">Ética en el uso de la IA generativa</a></h2>
             <div class="post-body">
               <p>Sesión en preparación. Abrimos hilo para propuestas de casos y lecturas previas.</p>
+              <p><a href="posts/etica-ia-generativa.html">Ver información completa</a></p>
             </div>
           </div>
         </article>
@@ -727,9 +733,10 @@
               <span class="post-flair">Agenda</span>
               <span>14 may 2026</span>
             </div>
-            <h2 class="post-title">Qué nos enseña la IA: límites en tareas creativas</h2>
+            <h2 class="post-title"><a href="posts/limites-tareas-creativas.html">Qué nos enseña la IA: límites en tareas creativas</a></h2>
             <div class="post-body">
               <p>Sesión en preparación. Sumamos referencias al documental AlphaFold.</p>
+              <p><a href="posts/limites-tareas-creativas.html">Ver información completa</a></p>
             </div>
           </div>
         </article>
@@ -740,9 +747,10 @@
               <span class="post-flair">Agenda</span>
               <span>21 may 2026</span>
             </div>
-            <h2 class="post-title">Oportunidades y amenazas para el sector informático</h2>
+            <h2 class="post-title"><a href="posts/oportunidades-amenazas-informatico.html">Oportunidades y amenazas para el sector informático</a></h2>
             <div class="post-body">
               <p>Hilo abierto para ideas sobre impacto laboral y técnico de la IA.</p>
+              <p><a href="posts/oportunidades-amenazas-informatico.html">Ver información completa</a></p>
             </div>
           </div>
         </article>
@@ -775,12 +783,12 @@
   <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
   <script>
     (function setupTheme() {
-      const body = document.body;
+      const root = document.documentElement;
       const toggle = document.getElementById("theme-toggle");
       const storageKey = "clubia-theme";
 
       function getVar(name, fallback) {
-        const value = getComputedStyle(body).getPropertyValue(name).trim();
+        const value = getComputedStyle(root).getPropertyValue(name).trim();
         return value || fallback;
       }
 
@@ -847,9 +855,41 @@
         });
       }
 
+      function syncThemeInUrl(theme) {
+        try {
+          const url = new URL(window.location.href);
+          if (url.searchParams.get("theme") === theme) return;
+          url.searchParams.set("theme", theme);
+          history.replaceState(null, "", url.toString());
+        } catch (err) {
+          // Ignore URL errors.
+        }
+      }
+
+      function addThemeToLink(link, theme) {
+        const rawHref = link.getAttribute("href");
+        if (!rawHref) return;
+        if (rawHref.startsWith("#")) return;
+        if (rawHref.startsWith("mailto:") || rawHref.startsWith("tel:") || rawHref.startsWith("javascript:")) return;
+        if (link.target === "_blank") return;
+
+        let url;
+        try {
+          url = new URL(rawHref, window.location.href);
+        } catch (err) {
+          return;
+        }
+
+        if (!url.pathname.endsWith(".html")) return;
+        if (url.origin !== window.location.origin && url.protocol !== "file:") return;
+
+        url.searchParams.set("theme", theme);
+        link.setAttribute("href", url.toString());
+      }
+
       function applyTheme(theme) {
         const isDark = theme === "dark";
-        body.classList.toggle("theme-dark", isDark);
+        root.classList.toggle("theme-dark", isDark);
         if (toggle) {
           const label = isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
           toggle.setAttribute("aria-pressed", isDark ? "true" : "false");
@@ -861,23 +901,37 @@
         } catch (err) {
           // Ignore storage errors.
         }
+        syncThemeInUrl(theme);
         initParticles();
       }
 
       let startTheme = "dark";
       try {
-        const stored = localStorage.getItem(storageKey);
-        if (stored === "light" || stored === "dark") {
-          startTheme = stored;
+        const params = new URLSearchParams(window.location.search);
+        const urlTheme = params.get("theme");
+        if (urlTheme === "light" || urlTheme === "dark") {
+          startTheme = urlTheme;
+        } else {
+          const stored = localStorage.getItem(storageKey);
+          if (stored === "light" || stored === "dark") {
+            startTheme = stored;
+          }
         }
       } catch (err) {
         // Ignore storage errors.
       }
       applyTheme(startTheme);
 
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest("a");
+        if (!link) return;
+        const theme = root.classList.contains("theme-dark") ? "dark" : "light";
+        addThemeToLink(link, theme);
+      });
+
       if (toggle) {
         toggle.addEventListener("click", () => {
-          const nextTheme = body.classList.contains("theme-dark") ? "light" : "dark";
+          const nextTheme = root.classList.contains("theme-dark") ? "light" : "dark";
           applyTheme(nextTheme);
         });
       }

@@ -17,6 +17,42 @@
     rel="stylesheet"
   />
 
+  <script>
+    (function () {
+      const storageKey = "clubia-theme";
+      const root = document.documentElement;
+      let theme = "dark";
+      let urlTheme = null;
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        urlTheme = params.get("theme");
+      } catch (err) {
+        urlTheme = null;
+      }
+
+      if (urlTheme === "light" || urlTheme === "dark") {
+        theme = urlTheme;
+        try {
+          localStorage.setItem(storageKey, theme);
+        } catch (err) {
+          // Ignore storage errors.
+        }
+      } else {
+        try {
+          const stored = localStorage.getItem(storageKey);
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          }
+        } catch (err) {
+          // Ignore storage errors.
+        }
+      }
+
+      root.classList.toggle("theme-dark", theme === "dark");
+    })();
+  </script>
+
   <style>
     :root {
       --bg: #ffffff;
@@ -45,7 +81,7 @@
       --max-width: 1200px;
     }
 
-    body.theme-dark {
+    :root.theme-dark {
       --bg: #0b1113;
       --bg-2: #0f1619;
       --surface: #0f181b;
@@ -404,7 +440,7 @@
   </style>
 </head>
 
-<body class="theme-dark">
+<body>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true" aria-label="Cambiar a tema claro" title="Cambiar a tema claro">☾</button>
   <div id="particles-js" aria-hidden="true"></div>
   <div class="page">
@@ -454,12 +490,12 @@
   <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
   <script>
     (function setupTheme() {
-      const body = document.body;
+      const root = document.documentElement;
       const toggle = document.getElementById("theme-toggle");
       const storageKey = "clubia-theme";
 
       function getVar(name, fallback) {
-        const value = getComputedStyle(body).getPropertyValue(name).trim();
+        const value = getComputedStyle(root).getPropertyValue(name).trim();
         return value || fallback;
       }
 
@@ -526,9 +562,41 @@
         });
       }
 
+      function syncThemeInUrl(theme) {
+        try {
+          const url = new URL(window.location.href);
+          if (url.searchParams.get("theme") === theme) return;
+          url.searchParams.set("theme", theme);
+          history.replaceState(null, "", url.toString());
+        } catch (err) {
+          // Ignore URL errors.
+        }
+      }
+
+      function addThemeToLink(link, theme) {
+        const rawHref = link.getAttribute("href");
+        if (!rawHref) return;
+        if (rawHref.startsWith("#")) return;
+        if (rawHref.startsWith("mailto:") || rawHref.startsWith("tel:") || rawHref.startsWith("javascript:")) return;
+        if (link.target === "_blank") return;
+
+        let url;
+        try {
+          url = new URL(rawHref, window.location.href);
+        } catch (err) {
+          return;
+        }
+
+        if (!url.pathname.endsWith(".html")) return;
+        if (url.origin !== window.location.origin && url.protocol !== "file:") return;
+
+        url.searchParams.set("theme", theme);
+        link.setAttribute("href", url.toString());
+      }
+
       function applyTheme(theme) {
         const isDark = theme === "dark";
-        body.classList.toggle("theme-dark", isDark);
+        root.classList.toggle("theme-dark", isDark);
         if (toggle) {
           const label = isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
           toggle.setAttribute("aria-pressed", isDark ? "true" : "false");
@@ -540,23 +608,37 @@
         } catch (err) {
           // Ignore storage errors.
         }
+        syncThemeInUrl(theme);
         initParticles();
       }
 
       let startTheme = "dark";
       try {
-        const stored = localStorage.getItem(storageKey);
-        if (stored === "light" || stored === "dark") {
-          startTheme = stored;
+        const params = new URLSearchParams(window.location.search);
+        const urlTheme = params.get("theme");
+        if (urlTheme === "light" || urlTheme === "dark") {
+          startTheme = urlTheme;
+        } else {
+          const stored = localStorage.getItem(storageKey);
+          if (stored === "light" || stored === "dark") {
+            startTheme = stored;
+          }
         }
       } catch (err) {
         // Ignore storage errors.
       }
       applyTheme(startTheme);
 
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest("a");
+        if (!link) return;
+        const theme = root.classList.contains("theme-dark") ? "dark" : "light";
+        addThemeToLink(link, theme);
+      });
+
       if (toggle) {
         toggle.addEventListener("click", () => {
-          const nextTheme = body.classList.contains("theme-dark") ? "light" : "dark";
+          const nextTheme = root.classList.contains("theme-dark") ? "light" : "dark";
           applyTheme(nextTheme);
         });
       }
