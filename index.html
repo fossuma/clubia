@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClubIA — Blog del Club de la IA</title>
+  <title>Club de la IA</title>
   <link rel="alternate" type="application/rss+xml" title="Club de la IA — Hilo de noticias" href="/clubia/feed.xml" />
   <meta
     name="description"
-    content="Club de la IA en formato subreddit: sesiones, propuestas y recursos sobre el impacto real de la inteligencia artificial."
+    content="Club de la IA: sesiones, propuestas, proyectos, riesgos y usos responsables de la inteligencia artificial en el entorno académico."
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -113,6 +113,8 @@
 
     html {
       scroll-behavior: smooth;
+      background: linear-gradient(135deg, var(--bg), var(--bg-2));
+      overscroll-behavior: none;
     }
 
     body {
@@ -405,6 +407,14 @@
       border-top: 1px solid var(--line);
     }
 
+    .post-media img.poster-compact {
+      width: min(520px, 100%);
+      max-height: 70vh;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
     .news-spotlight {
       max-width: 980px;
       width: min(980px, 92vw);
@@ -627,7 +637,7 @@
         <div class="brand-text">
           <h1>Club de la IA</h1>
           <p>
-            Documentos de sesiones, propuestas y recursos para debatir el impacto real de la
+            Documentos de sesiones, propuestas, proyectos, riesgos y usos responsables de la
             inteligencia artificial en el entorno académico.
           </p>
         </div>
@@ -656,17 +666,20 @@
         </div>
       </section>
       <main class="feed" aria-label="Feed del subreddit">
-
         <article class="post" id="cartel">
           <div class="post-main">
             <div class="post-meta">
-              <span class="post-flair">Sesión</span>
-              <span>30 abr 2026</span>
+              <span class="post-flair">Próxima sesión</span>
+              <span>07 may 2026</span>
             </div>
-            <h2 class="post-title"><a href="posts/cartel-ciberseguridad-post-ia.html">Cartel principal: Ciberseguridad post-IA</a></h2>
+            <h2 class="post-title"><a href="posts/etica-ia-generativa.html">Cartel principal: Ética en el uso de la IA generativa</a></h2>
             <div class="post-body">
-              <p>Cartel destacado de la sesión sobre ciberseguridad post-IA.</p>
-              <p><a href="posts/cartel-ciberseguridad-post-ia.html">Ver información completa</a></p>
+              <p>Cartel destacado de la próxima sesión del club.</p>
+              <figure class="post-media">
+                <img class="poster-compact" src="sesiones/20260507_etica_en_ia/poster.png" alt="Cartel de la sesión de ética en IA" loading="lazy" />
+                <figcaption>Sesión 4 · Ética en el uso de la IA generativa — 07 may 2026.</figcaption>
+              </figure>
+              <p><a href="posts/etica-ia-generativa.html">Ver información completa</a></p>
             </div>
           </div>
         </article>
@@ -679,7 +692,7 @@
             </div>
             <h2 class="post-title"><a href="posts/kickoff-lineas-trabajo.html">Kickoff: líneas de trabajo aprobadas</a></h2>
             <div class="post-body">
-              <p>Resumen de las líneas de trabajo aprobadas en la primera sesión del club.</p>
+              <p>Primera actividad del club con las líneas de trabajo acordadas para próximas sesiones y proyectos.</p>
               <p><a href="posts/kickoff-lineas-trabajo.html">Ver información completa</a></p>
             </div>
           </div>
@@ -693,7 +706,7 @@
             </div>
             <h2 class="post-title"><a href="posts/dependencia-cognitiva.html">Dependencia cognitiva: conclusiones y recursos</a></h2>
             <div class="post-body">
-              <p>Resumen del debate y enlaces recomendados sobre dependencia cognitiva y uso de IA.</p>
+              <p>Debate sobre la dependencia cognitiva de la IA, con conclusiones y recursos clave.</p>
               <p><a href="posts/dependencia-cognitiva.html">Ver información completa</a></p>
             </div>
           </div>
@@ -702,12 +715,12 @@
         <article class="post" id="sesion-3">
           <div class="post-main">
             <div class="post-meta">
-              <span class="post-flair">Agenda</span>
+              <span class="post-flair">Sesión</span>
               <span>30 abr 2026</span>
             </div>
-            <h2 class="post-title"><a href="posts/ciberseguridad-post-ia.html">Ciberseguridad post-IA: resumen en preparación</a></h2>
+            <h2 class="post-title"><a href="posts/ciberseguridad-post-ia.html">Ciberseguridad post-IA: conclusiones y recursos</a></h2>
             <div class="post-body">
-              <p>Estamos recopilando materiales y un resumen de la sesión. Actualizamos en breve.</p>
+              <p>Sesión con conclusiones y recursos sobre ciberseguridad post-IA junto a un experto invitado.</p>
               <p><a href="posts/ciberseguridad-post-ia.html">Ver información completa</a></p>
             </div>
           </div>
@@ -762,7 +775,7 @@
             </div>
             <h2 class="post-title">Enlaces y contribución al repositorio</h2>
             <div class="post-body">
-              <p>Para participar en la documentación del club, clona el repositorio y comparte propuestas.</p>
+              <p>Para participar en la documentación del club, clona el repositorio y comparte propuestas para siguientes sesiones.</p>
               <pre><code>git clone https://github.com/umafoss/clubia.git</code></pre>
               <p>
                 Si ya formas parte del club, puedes abrir issues o pull requests en
