@@ -44,7 +44,7 @@ Hemos realizado el primer debate del club relacionado con la dependencia cogniti
 ### 1.2 Ciberseguridad post-IA (30/04/2026):
 
 
-En esta sesión hemos debatido sobre el sector de la ciberseguridad post-IA y los cambios que esta ha traído al sector con un experto en ciberseguridad e IA del equipo de VirusTotal, https://alejandrogp.com/about/
+En esta sesión hemos debatido sobre el sector de la ciberseguridad post-IA y los cambios que esta ha traído al sector con un experto en ciberseguridad e IA del equipo de VirusTotal, [Alejandro García](https://alejandrogp.com/about/)
 
     1. Debate sobre algunas de las herramientas más importantes hoy en día en ciberseguridad, destacando Mythos.
 
@@ -54,6 +54,20 @@ En esta sesión hemos debatido sobre el sector de la ciberseguridad post-IA y lo
             
     4. Por último, llegamos de nuevo a la misma conclusión que debates anteriores, la IA como herramienta que crea y cambia perspectivas pero no destruye.
 
+### 1.3 Ética en el uso de la IA generativa (07/05/2026):
+
+
+En esta sesión hemos debatido sobre la ética en el uso de la IA generativa en diversos sectores como la medicina y la robótica con el investigador y catedrático de la universidad de Málaga, [Víctor Muñoz](https://www.uma.es/medical-robotics/info/88591/vfmm/)
+
+    1. Presentación de Victor Muñoz comentando algunos de sus proyectos en el ámbito de la robótica.
+
+    2. Debate sobre las implicaciones éticas de la IA generativa en la medicina y la robótica.
+
+    3. Puntualización del impacto de la IA en temas medioambientales.
+
+    4. Explicación de algunas de las regularizaciones vigentes en europa en relación con la IA.
+
+    5. Como conclusión, destacar la importancia de combinar herramientas de Redes neuroles con matemáticas analíticas en ámbitos donde la IA pueda tener un impacto significativo.
 
 ----------------------------------
 
